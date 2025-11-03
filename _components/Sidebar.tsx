@@ -26,7 +26,7 @@ export default function Sidebar({ children }: { children: ReactNode }) {
         className={`h-screen sticky top-0 ${
           isExpanded ? "w-64" : "w-20"
         } transition-all duration-300`}
-        // CHANGED: Add hover event handlers to the main aside element
+      // hover event handlers to the main aside element
         onMouseEnter={() => setIsExpanded(true)}
         onMouseLeave={() => setIsExpanded(false)}
       >
