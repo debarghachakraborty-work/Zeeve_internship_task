@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
+import Sidebar from "@/_components/Sidebar"
+import SideBarItem from "@/_components/SideBarItem"
+import Topbar from "@/_components/Topbar";
+import { LayoutGrid, FolderClosed } from "lucide-react";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -25,9 +28,28 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
+        style={{
+          backgroundImage: "url('/BG.png')",
+          backgroundSize: "cover",
+          backgroundRepeat: "no-repeat",
+          backgroundPosition: "center",
+          minHeight: "100vh",
+        }}
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <div className="flex min-h-screen">
+          <Sidebar>
+            <SideBarItem icon={<LayoutGrid color="white" size={20} />} text="Dashboard" />
+            <SideBarItem icon={<FolderClosed color="white" size={20} />} text="Workspace" />
+          </Sidebar>
+
+          {/* Keep scrolling on the main content only so the Topbar can stick to the viewport */}
+          <div className="flex-1 flex flex-col">
+            <Topbar />
+            
+            <main className="flex-1 overflow-y-auto ">{children}</main>
+          </div>
+        </div>
       </body>
     </html>
   );
